@@ -340,8 +340,17 @@ const componentToRender = computed(() => {
       if (fileType === ATTACHMENT_TYPES.EMBED) return EmbedBubble;
       if (fileType === ATTACHMENT_TYPES.LOCATION) return LocationBubble;
     }
-    // Attachment content is the name of the contact
-    if (fileType === ATTACHMENT_TYPES.CONTACT) return ContactBubble;
+  }
+
+  // A shared contact has one attachment per phone number, and the message
+  // content is the name of the contact
+  if (
+    props.attachments?.length &&
+    props.attachments.every(
+      ({ fileType }) => fileType === ATTACHMENT_TYPES.CONTACT
+    )
+  ) {
+    return ContactBubble;
   }
 
   return TextBubble;
